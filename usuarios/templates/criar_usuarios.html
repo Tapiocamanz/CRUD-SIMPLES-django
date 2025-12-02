@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'usuarios/style.css' %}">
+    <title>criar usuarios</title>
+</head>
+<body>
+
+    <div class ="container">
+
+        <form action ="{% url 'criar_usuarios' %}" class="cadastro" method="POST"> {% csrf_token %}
+            <div class="input-group"> 
+                <input type="text" name="nome" placeholder="Digite seu Nome" required>
+                <input type="text" name="email" placeholder="Digite seu Email" required>
+                <input type="password" name="senha" placeholder="Digite sua senha" required>
+                <input type="password" name="senha_confirmar" placeholder="Digite novamente sua senha" required>
+            </div>
+            
+            <button type="submit">Cadastrar</button>
+
+            <a href="{% url 'ler_usuarios' %}">Contas ativas</a>
+            
+            {% if erro %}
+            <div class="alert">
+            {{ erro }}
+            </div>
+            {% endif %}
+
+
+        </form>
+
+    </div>
+</body>
+</html>

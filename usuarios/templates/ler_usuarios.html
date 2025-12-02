@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'usuarios/style.css' %}">
+    <title>ler usuarios</title>
+</head>
+<body>
+    
+        
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col" >Nome</th>
+                <th scope="col" >Email</th>
+                <th scope="col" >EDITAR</th>
+                <th scope="col" >DELETAR</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in usuarios %}
+                <tr>
+                    
+                    <td>
+                        <form action="{% url 'atualizar_usuarios' i.id %}" method="post"> {% csrf_token %}
+                        <input class="input-group" type="text" name="nome" value="{{i.nome}}"></td>
+                    <td><input class="input-group" type="text" name="email" value="{{i.email}}"></td>
+                    <td>
+                        <input type="submit" value="EDITAR" href="" class="btn-editar">
+                    </td>
+                    <td>
+                        <a href="{% url 'deletar_usuarios' i.id%}" class="btn-deletar">Deletar</a>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
